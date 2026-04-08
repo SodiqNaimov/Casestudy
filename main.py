@@ -8,11 +8,12 @@ load_dotenv()
 app = Flask(__name__)
 api_key = os.getenv("GROQ_API_KEY")
 
-# Don't crash at startup if the API key is missing; handle at request time.
+
 if not api_key:
-    client = None
-else:
-    client = Groq(api_key=api_key)
+    raise ValueError("Missing API Key! Please set it in the .env file.")
+
+
+client = Groq(api_key=api_key)
 
 @app.route('/')
 def home():
